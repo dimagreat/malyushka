@@ -1,82 +1,61 @@
 (function () {
-  const { add, eye } = (typeof window !== "undefined" ? window : globalThis).COLORING;
-  // scalloped "cloud" outline around an ellipse (for sheep wool)
-  const cloud = (cx, cy, rx, ry, n, r) => {
-    const pts = [];
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      pts.push([(cx + rx * Math.cos(a)).toFixed(1), (cy + ry * Math.sin(a)).toFixed(1)]);
-    }
-    let d = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 1; i <= n; i++) { const p = pts[i % n]; d += ` A${r} ${r} 0 0 1 ${p[0]} ${p[1]}`; }
-    return `<path d="${d} Z"/>`;
-  };
+  const { add } = (typeof window !== "undefined" ? window : globalThis).COLORING;
   add("farm", [
     { id: "cow", name: "Корівка", body: `
-      <path d="M292 300 Q 335 300 340 345" fill="none"/>
-      <path d="M330 338 Q 352 350 340 370 Q 326 362 330 338 Z"/>
-      <rect x="128" y="320" width="40" height="52" rx="10"/>
-      <rect x="232" y="320" width="40" height="52" rx="10"/>
-      <ellipse cx="200" cy="285" rx="100" ry="58"/>
-      <path d="M120 262 Q 140 238 170 250 Q 188 275 165 298 Q 135 312 120 290 Q 112 275 120 262 Z"/>
-      <path d="M232 290 Q 250 262 282 270 Q 300 295 285 318 Q 258 332 238 318 Q 228 305 232 290 Z"/>
-      <path d="M128 360 L168 360 L168 362 Q 168 372 158 372 L138 372 Q 128 372 128 362 Z" fill="#000"/>
-      <path d="M232 360 L272 360 L272 362 Q 272 372 262 372 L242 372 Q 232 372 232 362 Z" fill="#000"/>
-      <path d="M150 92 Q 120 80 118 40 Q 140 52 165 78 Z"/>
-      <path d="M250 92 Q 280 80 282 40 Q 260 52 235 78 Z"/>
-      <ellipse cx="88" cy="135" rx="44" ry="22" transform="rotate(20 88 135)"/>
-      <ellipse cx="312" cy="135" rx="44" ry="22" transform="rotate(-20 312 135)"/>
-      <ellipse cx="200" cy="155" rx="88" ry="82"/>
-      <path d="M220 82 Q 262 80 270 120 Q 262 150 232 140 Q 210 120 220 82 Z"/>
-      ${eye(165, 148, 11)}
-      ${eye(235, 148, 11)}
-      <ellipse cx="200" cy="208" rx="70" ry="42"/>
-      <ellipse cx="175" cy="198" rx="9" ry="12" fill="#000"/>
-      <ellipse cx="225" cy="198" rx="9" ry="12" fill="#000"/>
-      <path d="M172 224 Q 200 242 228 224" fill="none"/>` },
+      <path d="M282 336 C 356 336 372 282 360 250 C 352 230 322 234 328 254 C 334 276 320 292 282 292 Z"/>
+      <circle cx="350" cy="236" r="20"/>
+      <ellipse cx="200" cy="300" rx="102" ry="76"/>
+      <ellipse cx="200" cy="314" rx="56" ry="48"/>
+      <ellipse cx="158" cy="362" rx="44" ry="26"/>
+      <ellipse cx="242" cy="362" rx="44" ry="26"/>
+      <path d="M128 98 C 112 72 116 42 132 36 C 150 32 160 62 164 84 Z"/>
+      <path d="M272 98 C 288 72 284 42 268 36 C 250 32 240 62 236 84 Z"/>
+      <ellipse cx="90" cy="138" rx="46" ry="24" transform="rotate(20 90 138)"/>
+      <ellipse cx="310" cy="138" rx="46" ry="24" transform="rotate(-20 310 138)"/>
+      <ellipse cx="200" cy="158" rx="104" ry="90"/>
+      <path d="M140 86 C 168 70 200 76 206 98 C 212 122 184 136 160 126 C 140 118 124 98 140 86 Z"/>
+      <ellipse cx="200" cy="208" rx="74" ry="44"/>
+      <circle cx="150" cy="150" r="14" fill="#000"/><circle cx="154.9" cy="145.1" r="4" fill="#fff" stroke="none"/><circle cx="250" cy="150" r="14" fill="#000"/><circle cx="254.9" cy="145.1" r="4" fill="#fff" stroke="none"/>
+      <ellipse cx="174" cy="200" rx="9" ry="12" fill="#000"/>
+      <ellipse cx="226" cy="200" rx="9" ry="12" fill="#000"/>
+      <path d="M176 228 Q 200 242 224 228" fill="none"/>` },
     { id: "pig", name: "Свинка", body: `
-      <path d="M290 290 Q 320 285 318 265 Q 316 250 304 256 Q 296 266 312 272 Q 330 274 340 258" fill="none"/>
-      <rect x="135" y="318" width="40" height="52" rx="12"/>
-      <rect x="225" y="318" width="40" height="52" rx="12"/>
-      <ellipse cx="200" cy="295" rx="98" ry="64"/>
-      <path d="M135 358 L175 358 L175 360 Q 175 370 163 370 L147 370 Q 135 370 135 360 Z" fill="#000"/>
-      <path d="M225 358 L265 358 L265 360 Q 265 370 253 370 L237 370 Q 225 370 225 360 Z" fill="#000"/>
-      <path d="M118 120 L105 45 L170 82 Z"/>
-      <path d="M282 120 L295 45 L230 82 Z"/>
-      <circle cx="200" cy="160" r="90"/>
-      ${eye(162, 135, 11)}
-      ${eye(238, 135, 11)}
-      <ellipse cx="200" cy="182" rx="44" ry="32"/>
-      <ellipse cx="185" cy="182" rx="8" ry="13" fill="#000"/>
-      <ellipse cx="215" cy="182" rx="8" ry="13" fill="#000"/>
-      <path d="M170 225 Q 200 245 230 225" fill="none"/>
-      <ellipse cx="135" cy="190" rx="16" ry="10"/>
-      <ellipse cx="265" cy="190" rx="16" ry="10"/>` },
+      <path d="M300 292 Q 334 300 334 272 Q 334 248 358 254" fill="none"/>
+      <ellipse cx="200" cy="300" rx="104" ry="76"/>
+      <ellipse cx="200" cy="314" rx="56" ry="48"/>
+      <ellipse cx="158" cy="362" rx="44" ry="26"/>
+      <ellipse cx="242" cy="362" rx="44" ry="26"/>
+      <path d="M112 116 C 96 76 104 44 122 40 C 146 36 170 62 178 86 Z"/>
+      <path d="M288 116 C 304 76 296 44 278 40 C 254 36 230 62 222 86 Z"/>
+      <ellipse cx="200" cy="162" rx="108" ry="96"/>
+      <circle cx="148" cy="140" r="14" fill="#000"/><circle cx="152.9" cy="135.1" r="4" fill="#fff" stroke="none"/><circle cx="252" cy="140" r="14" fill="#000"/><circle cx="256.9" cy="135.1" r="4" fill="#fff" stroke="none"/>
+      <ellipse cx="200" cy="194" rx="60" ry="42"/>
+      <ellipse cx="180" cy="204" rx="8" ry="11" fill="#000"/>
+      <ellipse cx="220" cy="204" rx="8" ry="11" fill="#000"/>
+      <path d="M182 244 Q 200 254 218 244" fill="none"/>` },
     { id: "chicken", name: "Курочка", body: `
-      <path d="M180 320 L170 372 M200 320 L215 372" fill="none"/>
-      <path d="M170 372 L145 372 M170 372 L160 384 M170 372 L185 384 M215 372 L240 372 M215 372 L205 384 M215 372 L230 384" fill="none"/>
-      <path d="M270 210 Q 300 120 345 140 Q 360 180 325 210 Q 360 220 350 260 Q 320 290 280 270 Z"/>
-      <path d="M95 170 Q 90 290 190 330 Q 290 330 310 240 Q 300 190 240 190 Q 200 190 180 160 Z"/>
-      <path d="M135 80 Q 118 50 145 45 Q 148 15 178 28 Q 198 8 215 35 Q 245 40 228 75 L 200 90 Z"/>
-      <ellipse cx="160" cy="135" rx="72" ry="68"/>
-      <path d="M92 120 L35 145 L92 168 Z"/>
-      <path d="M95 165 Q 70 205 98 218 Q 125 205 115 170 Z"/>
-      ${eye(140, 125, 11)}
-      <path d="M180 245 Q 205 200 265 215 Q 275 260 220 285 Q 190 285 180 245 Z"/>
-      <path d="M200 255 Q 225 250 245 230 M210 272 Q 235 265 255 250" fill="none" stroke-width="4"/>` },
+      <path d="M180 330 L 180 366 M180 366 L 154 384 M180 366 L 180 392 M180 366 L 206 384" fill="none" stroke-width="9"/>
+      <path d="M246 330 L 246 366 M246 366 L 220 384 M246 366 L 246 392 M246 366 L 272 384" fill="none" stroke-width="9"/>
+      <ellipse cx="276" cy="126" rx="26" ry="58" transform="rotate(-12 276 126)"/>
+      <ellipse cx="318" cy="138" rx="26" ry="58" transform="rotate(18 318 138)"/>
+      <ellipse cx="348" cy="174" rx="26" ry="54" transform="rotate(48 348 174)"/>
+      <path d="M118 96 C 104 70 124 50 144 62 C 148 36 178 34 184 58 C 200 42 226 54 216 82 C 228 92 222 108 208 108 L 126 112 Z"/>
+      <path d="M98 170 C 92 100 140 76 180 84 C 228 94 236 150 252 180 C 268 206 300 212 324 200 C 344 190 358 222 352 260 C 344 314 300 344 220 344 C 130 348 76 300 90 236 C 94 214 100 196 98 170 Z"/>
+      <path d="M100 194 C 74 212 66 252 92 258 C 120 262 124 222 104 194 Z"/>
+      <path d="M104 142 C 80 148 58 160 46 172 C 58 186 80 198 104 204 C 112 186 112 160 104 142 Z"/>
+      <circle cx="148" cy="150" r="15" fill="#000"/><circle cx="153.25" cy="144.75" r="4" fill="#fff" stroke="none"/>
+      <path d="M176 254 C 176 214 262 206 316 236 C 290 296 196 306 176 254 Z"/>` },
     { id: "sheep", name: "Овечка", body: `
-      <rect x="130" y="300" width="34" height="70" rx="10"/>
-      <rect x="236" y="300" width="34" height="70" rx="10"/>
-      <path d="M130 352 L164 352 L164 360 Q 164 370 154 370 L140 370 Q 130 370 130 360 Z" fill="#000"/>
-      <path d="M236 352 L270 352 L270 360 Q 270 370 260 370 L246 370 Q 236 370 236 360 Z" fill="#000"/>
-      ${cloud(200, 255, 130, 72, 16, 30)}
-      <ellipse cx="128" cy="140" rx="40" ry="18" transform="rotate(25 128 140)"/>
-      <ellipse cx="272" cy="140" rx="40" ry="18" transform="rotate(-25 272 140)"/>
-      <ellipse cx="200" cy="160" rx="62" ry="72"/>
-      ${cloud(200, 95, 52, 26, 10, 18)}
-      ${eye(176, 160, 10)}
-      ${eye(224, 160, 10)}
-      <ellipse cx="200" cy="198" rx="12" ry="8" fill="#000"/>
-      <path d="M200 206 L200 214 M200 214 Q 188 224 180 214 M200 214 Q 212 224 220 214" fill="none"/>` },
+      <path d="M309 316 A 45.7 45.7 0 0 1 245.2 352.8 A 56 56 0 0 1 154.8 352.8 A 45.7 45.7 0 0 1 91 316 A 32.3 32.3 0 0 1 91 264 A 45.7 45.7 0 0 1 154.8 227.2 A 56 56 0 0 1 245.2 227.2 A 45.7 45.7 0 0 1 309 264 A 32.3 32.3 0 0 1 309 316 Z"/>
+      <ellipse cx="200" cy="312" rx="56" ry="44"/>
+      <ellipse cx="158" cy="364" rx="44" ry="26"/>
+      <ellipse cx="242" cy="364" rx="44" ry="26"/>
+      <ellipse cx="102" cy="168" rx="44" ry="22" transform="rotate(20 102 168)"/>
+      <ellipse cx="298" cy="168" rx="44" ry="22" transform="rotate(-20 298 168)"/>
+      <path d="M200 70 A 46 46 0 0 1 270.4 93.3 A 34.3 34.3 0 0 1 287.7 145.8 A 39.9 39.9 0 0 1 239 187.9 A 48.4 48.4 0 0 1 161 187.9 A 39.9 39.9 0 0 1 112.3 145.8 A 34.3 34.3 0 0 1 129.6 93.3 A 46 46 0 0 1 200 70 Z"/>
+      <ellipse cx="200" cy="180" rx="78" ry="70"/>
+      <circle cx="168" cy="176" r="13" fill="#000"/><circle cx="172.55" cy="171.45" r="3.9" fill="#fff" stroke="none"/><circle cx="232" cy="176" r="13" fill="#000"/><circle cx="236.55" cy="171.45" r="3.9" fill="#fff" stroke="none"/>
+      <path d="M190 204 Q 200 198 210 204 Q 206 214 200 216 Q 194 214 190 204 Z" fill="#000"/>
+      <path d="M200 216 Q 192 230 180 224 M200 216 Q 208 230 220 224" fill="none"/>` },
   ]);
 })();

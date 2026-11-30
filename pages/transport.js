@@ -1,98 +1,56 @@
 (function () {
-  const { add, eye } = (typeof window !== "undefined" ? window : globalThis).COLORING;
-  const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${Math.round(r * 0.4)}"/>`;
+  const { add } = (typeof window !== "undefined" ? window : globalThis).COLORING;
   add("transport", [
     { id: "car", name: "Машинка", body: `
-      <path d="M90 190 Q 105 92 190 88 L 245 88 Q 300 92 325 190 Z"/>
-      <path d="M118 182 Q 128 112 185 108 L 196 108 L 196 182 Z"/>
-      <path d="M216 108 L 245 108 Q 285 112 302 182 L 216 182 Z"/>
-      ${eye(250, 148, 11)}
-      ${eye(282, 152, 9)}
-      <rect x="15" y="178" width="370" height="112" rx="42"/>
-      <path d="M205 182 L 205 262" fill="none"/>
-      <rect x="220" y="200" width="30" height="12" rx="6"/>
-      <circle cx="358" cy="204" r="13"/>
-      <path d="M326 226 Q 349 242 372 224" fill="none"/>
-      <rect x="12" y="215" width="26" height="18" rx="8"/>
-      ${wheel(100, 292, 50)}
-      ${wheel(300, 292, 50)}` },
+      <path d="M96 210 L 124 120 Q 132 98 156 98 L 244 98 Q 270 98 282 120 L 318 210 Z"/>
+      <path d="M200 100 L 200 206" fill="none"/>
+      <rect x="36" y="196" width="328" height="112" rx="44"/>
+      <circle cx="236" cy="152" r="12" fill="#000"/><circle cx="240.2" cy="147.8" r="3.5999999999999996" fill="#fff" stroke="none"/><circle cx="272" cy="152" r="12" fill="#000"/><circle cx="276.2" cy="147.8" r="3.5999999999999996" fill="#fff" stroke="none"/>
+      <path d="M232 178 Q 254 194 276 178" fill="none"/>
+      <ellipse cx="336" cy="238" rx="18" ry="23"/>
+      <circle cx="112" cy="304" r="54"/><circle cx="112" cy="304" r="18"/><circle cx="288" cy="304" r="54"/><circle cx="288" cy="304" r="18"/>` },
     { id: "firetruck", name: "Пожежна машина", body: `
-      <path d="M288 112 L 288 88 Q 304 70 320 88 L 320 112 Z"/>
-      <path d="M258 300 L 258 132 Q 258 108 282 108 L 318 108 Q 345 108 355 138 L 378 200 Q 384 214 384 230 L 384 286 Q 384 300 368 300 Z"/>
-      <path d="M282 130 L 318 130 Q 334 130 340 148 L 355 196 L 282 196 Z"/>
-      ${eye(312, 162, 10)}
-      <path d="M336 240 Q 356 256 376 238" fill="none"/>
-      <rect x="18" y="160" width="252" height="140" rx="16"/>
-      <rect x="60" y="138" width="20" height="26" rx="4"/>
-      <rect x="210" y="138" width="20" height="26" rx="4"/>
-      <rect x="22" y="104" width="250" height="36" rx="8"/>
-      <path d="M72 104 L 72 140 M122 104 L 122 140 M172 104 L 172 140 M222 104 L 222 140" fill="none"/>
-      <rect x="38" y="176" width="96" height="44" rx="8"/>
-      <rect x="152" y="176" width="100" height="44" rx="8"/>
-      <path d="M18 232 L 270 232 M18 262 L 270 262" fill="none"/>
-      <rect x="358" y="270" width="34" height="24" rx="10"/>
-      ${wheel(90, 300, 46)}
-      ${wheel(312, 300, 46)}` },
+      <rect x="294" y="54" width="56" height="46" rx="20"/>
+      <path d="M248 300 L 248 112 Q 248 90 272 90 L 318 90 Q 346 90 356 116 L 374 196 Q 378 214 378 232 L 378 270 Q 378 300 348 300 Z"/>
+      <path d="M266 108 L 322 108 Q 340 108 346 126 L 362 194 L 266 194 Z"/>
+      <circle cx="288" cy="150" r="11" fill="#000"/><circle cx="291.85" cy="146.15" r="3.3" fill="#fff" stroke="none"/><circle cx="328" cy="150" r="11" fill="#000"/><circle cx="331.85" cy="146.15" r="3.3" fill="#fff" stroke="none"/>
+      <path d="M290 174 Q 310 188 330 174" fill="none"/>
+      <rect x="24" y="164" width="240" height="140" rx="30"/>
+      <rect x="36" y="128" width="206" height="40" rx="20"/>
+      <rect x="70" y="192" width="132" height="68" rx="22"/>
+      <circle cx="100" cy="304" r="54"/><circle cx="100" cy="304" r="18"/><circle cx="306" cy="304" r="54"/><circle cx="306" cy="304" r="18"/>` },
     { id: "train", name: "Потяг", body: `
-      <circle cx="352" cy="46" r="22"/>
-      <circle cx="380" cy="22" r="14"/>
-      <rect x="300" y="88" width="44" height="72"/>
-      <rect x="290" y="72" width="64" height="24" rx="8"/>
-      <rect x="168" y="100" width="104" height="170" rx="8"/>
-      <rect x="156" y="86" width="128" height="26" rx="10"/>
-      <rect x="190" y="132" width="60" height="56" rx="10"/>
-      <rect x="258" y="150" width="90" height="112" rx="10"/>
-      <path d="M300 150 L 300 262" fill="none"/>
-      <circle cx="340" cy="206" r="54"/>
-      ${eye(322, 192, 10)}
-      ${eye(360, 192, 10)}
-      <path d="M318 222 Q 341 242 364 222" fill="none"/>
-      <rect x="160" y="256" width="232" height="30" rx="10"/>
-      <rect x="140" y="250" width="28" height="14" rx="5"/>
-      <circle cx="40" cy="138" r="24"/>
-      <circle cx="84" cy="128" r="28"/>
-      <circle cx="126" cy="140" r="20"/>
-      <rect x="14" y="152" width="134" height="118" rx="12"/>
-      <rect x="6" y="142" width="150" height="24" rx="8"/>
-      <rect x="34" y="186" width="96" height="56" rx="10"/>
-      ${wheel(48, 296, 32)}
-      ${wheel(114, 296, 32)}
-      ${wheel(208, 296, 36)}
-      ${wheel(290, 296, 36)}
-      ${wheel(362, 300, 28)}
-      <path d="M4 340 L 396 340" fill="none"/>` },
+      <path d="M300 112 C 280 108 272 80 296 70 C 300 44 340 40 352 62 C 376 56 394 78 382 98 C 380 120 350 126 334 114 C 322 124 306 122 300 112 Z"/>
+      <path d="M278 168 L 282 120 L 270 104 L 330 104 L 318 120 L 322 168 Z"/>
+      <rect x="150" y="160" width="214" height="128" rx="40"/>
+      <path d="M40 300 L 40 108 Q 40 80 68 80 L 172 80 Q 196 80 196 108 L 196 300 Z"/>
+      <path d="M24 98 L 24 80 Q 24 54 54 54 L 186 54 Q 214 54 214 80 L 214 98 Z"/>
+      <rect x="66" y="108" width="104" height="80" rx="22"/>
+      <circle cx="240" cy="200" r="12" fill="#000"/><circle cx="244.2" cy="195.8" r="3.5999999999999996" fill="#fff" stroke="none"/><circle cx="290" cy="200" r="12" fill="#000"/><circle cx="294.2" cy="195.8" r="3.5999999999999996" fill="#fff" stroke="none"/>
+      <path d="M238 228 Q 265 248 292 228" fill="none"/>
+      <circle cx="112" cy="312" r="60"/><circle cx="112" cy="312" r="20"/><circle cx="222" cy="324" r="44"/><circle cx="328" cy="324" r="44"/>` },
     { id: "plane", name: "Літак", body: `
-      <path d="M300 92 Q 296 70 320 70 Q 330 48 352 60 Q 376 54 378 76 Q 396 80 390 98 Z"/>
-      <path d="M48 178 L 30 72 Q 30 60 44 62 L 70 66 Q 82 68 92 82 L 140 170 Z"/>
-      <path d="M190 170 L 245 170 L 222 106 Q 218 98 208 98 L 192 98 Z"/>
-      <path d="M44 172 Q 28 232 92 246 L 318 252 Q 388 248 388 206 Q 384 164 318 160 L 92 160 Q 60 160 44 172 Z"/>
-      <path d="M296 172 Q 342 170 364 198 L 304 198 Z"/>
-      ${eye(332, 186, 8)}
-      <path d="M322 222 Q 348 240 374 220" fill="none"/>
-      <circle cx="130" cy="196" r="14"/>
-      <circle cx="175" cy="196" r="14"/>
-      <circle cx="220" cy="196" r="14"/>
-      <circle cx="265" cy="196" r="14"/>
-      <path d="M46 204 L 118 204 L 86 236 Q 80 242 70 242 L 40 240 Z"/>
-      <path d="M176 216 L 256 216 L 186 330 Q 180 340 166 340 L 142 340 Z"/>
-      <path d="M232 380 Q 220 350 252 350 Q 262 324 292 336 Q 318 322 330 348 Q 366 346 356 380 Z"/>` },
+      <path d="M74 200 L 42 96 Q 38 80 56 80 L 80 80 Q 94 80 102 94 L 150 190 Z"/>
+      <path d="M296 296 L 296 326" fill="none"/>
+      <circle cx="296" cy="336" r="24"/>
+      <path d="M60 210 Q 52 168 110 168 L 300 168 Q 352 168 352 236 Q 352 302 296 302 L 130 302 Q 70 302 60 210 Z"/>
+      <ellipse cx="74" cy="226" rx="56" ry="20"/>
+      <circle cx="150" cy="214" r="22"/>
+      <circle cx="210" cy="214" r="22"/>
+      <circle cx="282" cy="214" r="12" fill="#000"/><circle cx="286.2" cy="209.8" r="3.5999999999999996" fill="#fff" stroke="none"/><circle cx="318" cy="214" r="12" fill="#000"/><circle cx="322.2" cy="209.8" r="3.5999999999999996" fill="#fff" stroke="none"/>
+      <path d="M280 244 Q 300 258 320 244" fill="none"/>
+      <path d="M165 252 L 247 252 Q 263 252 255 266 L 167 340 Q 157 348 143 348 L 97 348 Q 81 348 89 334 L 145 262 Q 151 252 165 252 Z"/>
+      <ellipse cx="370" cy="236" rx="20" ry="74"/>
+      <circle cx="354" cy="236" r="20"/>` },
     { id: "ship", name: "Кораблик", body: `
-      <circle cx="56" cy="58" r="30"/>
-      <path d="M56 10 L 56 18 M56 98 L 56 106 M8 58 L 16 58 M96 58 L 104 58 M22 24 L 28 30 M84 86 L 90 92 M22 92 L 28 86 M84 30 L 90 24" fill="none"/>
-      <path d="M150 156 L 150 52" fill="none"/>
-      <path d="M150 54 L 198 74 L 150 94 Z"/>
-      <rect x="216" y="62" width="54" height="100" rx="6"/>
-      <rect x="216" y="82" width="54" height="22"/>
-      <rect x="100" y="148" width="200" height="90" rx="12"/>
-      <rect x="122" y="168" width="44" height="40" rx="8"/>
-      <rect x="178" y="168" width="44" height="40" rx="8"/>
-      <rect x="234" y="168" width="44" height="40" rx="8"/>
-      <path d="M14 232 L 386 232 L 344 322 Q 338 334 322 334 L 78 334 Q 62 334 56 322 Z"/>
-      <path d="M46 296 L 354 296" fill="none"/>
-      <circle cx="120" cy="264" r="15"/>
-      <circle cx="180" cy="264" r="15"/>
-      <circle cx="240" cy="264" r="15"/>
-      <circle cx="300" cy="264" r="15"/>
-      <path d="M4 332 Q 29 312 54 332 Q 79 352 104 332 Q 129 312 154 332 Q 179 352 204 332 Q 229 312 254 332 Q 279 352 304 332 Q 329 312 354 332 Q 379 352 396 334 L 396 392 L 4 392 Z"/>` },
+      <path d="M218 168 L 218 76 Q 218 58 236 58 L 266 58 Q 284 58 284 76 L 284 168 Z"/>
+      <path d="M218 102 L 284 102" fill="none"/>
+      <rect x="96" y="148" width="200" height="98" rx="26"/>
+      <circle cx="146" cy="196" r="22"/>
+      <circle cx="214" cy="196" r="22"/>
+      <path d="M30 232 Q 200 220 370 232 Q 380 234 374 246 L 334 314 Q 326 328 308 328 L 92 328 Q 74 328 66 314 L 26 246 Q 22 234 30 232 Z"/>
+      <circle cx="240" cy="268" r="12" fill="#000"/><circle cx="244.2" cy="263.8" r="3.5999999999999996" fill="#fff" stroke="none"/><circle cx="290" cy="268" r="12" fill="#000"/><circle cx="294.2" cy="263.8" r="3.5999999999999996" fill="#fff" stroke="none"/>
+      <path d="M238 294 Q 265 312 292 294" fill="none"/>
+      <path d="M14 344 Q 44 326 74 344 Q 104 362 134 344 Q 164 326 194 344 Q 224 362 254 344 Q 284 326 314 344 Q 344 362 374 344 Q 388 336 394 340" fill="none"/>` },
   ]);
 })();

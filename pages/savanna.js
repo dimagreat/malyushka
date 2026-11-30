@@ -1,85 +1,71 @@
 (function () {
-  const { add, eye } = (typeof window !== "undefined" ? window : globalThis).COLORING;
-  // closed scalloped ring path: n bumps on a circle of radius r around (cx, cy)
-  const scallop = (cx, cy, r, n, b) => {
-    let d = "";
-    for (let i = 0; i <= n; i++) {
-      const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-      const x = (cx + r * Math.cos(a)).toFixed(1), y = (cy + r * Math.sin(a)).toFixed(1);
-      d += i === 0 ? `M${x} ${y}` : ` A${b} ${b} 0 0 1 ${x} ${y}`;
-    }
-    return `<path d="${d} Z"/>`;
-  };
+  const { add } = (typeof window !== "undefined" ? window : globalThis).COLORING;
   add("savanna", [
     { id: "lion", name: "Левеня", body: `
-      <path d="M262 330 C 330 345 350 300 335 262" fill="none" stroke-width="8"/>
-      <path d="M335 262 C 315 250 318 222 338 226 C 358 222 366 250 335 262 Z"/>
-      <ellipse cx="200" cy="300" rx="82" ry="70"/>
-      <ellipse cx="200" cy="318" rx="44" ry="46"/>
-      ${scallop(200, 160, 112, 14, 26)}
-      <circle cx="140" cy="98" r="22"/>
-      <circle cx="260" cy="98" r="22"/>
-      <circle cx="200" cy="165" r="74"/>
-      ${eye(172, 148, 11)}${eye(228, 148, 11)}
-      <ellipse cx="200" cy="194" rx="38" ry="28"/>
-      <path d="M188 176 L212 176 L200 190 Z" fill="#000"/>
-      <path d="M200 190 L200 198 M184 204 Q 200 218 216 204" fill="none"/>
-      <ellipse cx="160" cy="364" rx="32" ry="18"/>
-      <ellipse cx="240" cy="364" rx="32" ry="18"/>` },
+      <path d="M290 345 C 372 350 380 290 362 250 C 356 236 340 238 342 252 C 348 296 334 316 290 300 Z"/>
+      <ellipse cx="358" cy="232" rx="22" ry="26"/>
+      <ellipse cx="200" cy="300" rx="100" ry="76"/>
+      <ellipse cx="200" cy="315" rx="54" ry="48"/>
+      <circle cx="200" cy="52" r="44"/><circle cx="257.6" cy="70.7" r="44"/><circle cx="293.2" cy="119.7" r="44"/><circle cx="293.2" cy="180.3" r="44"/><circle cx="257.6" cy="229.3" r="44"/><circle cx="200" cy="248" r="44"/><circle cx="142.4" cy="229.3" r="44"/><circle cx="106.8" cy="180.3" r="44"/><circle cx="106.8" cy="119.7" r="44"/><circle cx="142.4" cy="70.7" r="44"/>
+      <circle cx="200" cy="152" r="84"/>
+      <ellipse cx="200" cy="190" rx="54" ry="36"/>
+      <circle cx="162" cy="146" r="13" fill="#000"/><circle cx="166.6" cy="141.5" r="3.9" fill="#fff" stroke="none"/><circle cx="238" cy="146" r="13" fill="#000"/><circle cx="242.6" cy="141.5" r="3.9" fill="#fff" stroke="none"/>
+      <path d="M188 176 Q 200 170 212 176 Q 206 188 200 190 Q 194 188 188 176 Z" fill="#000"/>
+      <path d="M200 190 Q 194 204 182 200 M200 190 Q 206 204 218 200" fill="none"/>
+      <ellipse cx="160" cy="362" rx="42" ry="24"/>
+      <ellipse cx="240" cy="362" rx="42" ry="24"/>` },
     { id: "elephant", name: "Слоник", body: `
-      <path d="M282 310 C 316 310 324 290 332 272" fill="none"/>
-      <rect x="128" y="316" width="50" height="62" rx="16"/>
-      <rect x="222" y="316" width="50" height="62" rx="16"/>
-      <ellipse cx="200" cy="300" rx="96" ry="60"/>
-      <ellipse cx="106" cy="150" rx="80" ry="84"/>
-      <ellipse cx="294" cy="150" rx="80" ry="84"/>
-      <path d="M170 190 C 166 260 170 306 198 326 C 216 338 246 326 240 300 C 236 284 214 286 214 300 L 212 300 C 208 280 226 250 230 190 Z"/>
-      <ellipse cx="200" cy="160" rx="78" ry="74"/>
-      ${eye(168, 150, 11)}${eye(232, 150, 11)}
-      <path d="M150 190 Q 160 196 170 190 M230 190 Q 240 196 250 190" fill="none" stroke-width="4"/>
-      <path d="M146 366 L146 376 M160 366 L160 376 M240 366 L240 376 M254 366 L254 376" fill="none" stroke-width="4"/>` },
+      <ellipse cx="200" cy="300" rx="104" ry="76"/>
+      <ellipse cx="200" cy="318" rx="56" ry="48"/>
+      <ellipse cx="102" cy="150" rx="74" ry="84"/>
+      <ellipse cx="298" cy="150" rx="74" ry="84"/>
+      <ellipse cx="200" cy="150" rx="92" ry="84"/>
+      <circle cx="158" cy="146" r="13" fill="#000"/><circle cx="162.6" cy="141.5" r="3.9" fill="#fff" stroke="none"/><circle cx="242" cy="146" r="13" fill="#000"/><circle cx="246.6" cy="141.5" r="3.9" fill="#fff" stroke="none"/>
+      <path d="M175 170 C 172 228 174 282 204 296 C 232 308 262 292 258 266 C 255 248 232 248 232 264 C 232 276 216 276 214 258 C 211 236 225 206 225 170 Z" stroke="none"/>
+      <path d="M175 170 C 172 228 174 282 204 296 C 232 308 262 292 258 266 C 255 248 232 248 232 264 C 232 276 216 276 214 258 C 211 236 225 206 225 170" fill="none"/>
+      <path d="M150 196 Q 160 208 172 204 M250 196 Q 240 208 228 204" fill="none"/>
+      <ellipse cx="156" cy="362" rx="44" ry="25"/>
+      <ellipse cx="244" cy="362" rx="44" ry="25"/>` },
     { id: "giraffe", name: "Жирафа", body: `
-      <path d="M150 392 C 160 300 172 220 176 150 L 236 150 C 236 230 250 310 270 392 Z"/>
-      <path d="M190 210 C 205 200 222 206 222 222 C 222 240 200 246 190 236 C 182 228 182 216 190 210 Z"/>
-      <path d="M176 270 C 190 258 214 262 214 282 C 214 300 188 306 176 294 C 168 286 168 276 176 270 Z"/>
-      <path d="M220 300 C 236 292 252 300 252 320 C 252 338 230 344 220 334 C 212 324 212 308 220 300 Z"/>
-      <path d="M170 336 C 184 328 204 334 202 354 C 200 372 176 374 166 364 C 160 352 162 342 170 336 Z"/>
-      <rect x="168" y="38" width="16" height="48" rx="8"/>
-      <rect x="226" y="38" width="16" height="48" rx="8"/>
-      <circle cx="176" cy="36" r="13"/>
-      <circle cx="234" cy="36" r="13"/>
-      <ellipse cx="128" cy="96" rx="34" ry="15" transform="rotate(-20 128 96)"/>
-      <ellipse cx="282" cy="96" rx="34" ry="15" transform="rotate(20 282 96)"/>
-      <ellipse cx="205" cy="112" rx="64" ry="50"/>
-      <ellipse cx="205" cy="160" rx="50" ry="36"/>
-      ${eye(180, 104, 10)}${eye(230, 104, 10)}
-      <ellipse cx="188" cy="152" rx="6" ry="8" fill="#000"/>
-      <ellipse cx="222" cy="152" rx="6" ry="8" fill="#000"/>
-      <path d="M186 172 Q 205 186 224 172" fill="none"/>` },
+      <ellipse cx="200" cy="314" rx="102" ry="62"/>
+      <path d="M136 265.7 C 152 256 158 240 160 220 C 163 190 165 150 166 120 L 234 120 C 235 150 237 190 240 220 C 242 240 248 256 264 265.7 L 264 290 L 136 290 Z" stroke="none"/>
+      <path d="M136 265.7 C 152 256 158 240 160 220 C 163 190 165 150 166 120 L 234 120 C 235 150 237 190 240 220 C 242 240 248 256 264 265.7" fill="none"/>
+      <ellipse cx="200" cy="222" rx="22" ry="24"/>
+      <ellipse cx="146" cy="306" rx="26" ry="22" transform="rotate(-15 146 306)"/>
+      <ellipse cx="254" cy="306" rx="26" ry="22" transform="rotate(15 254 306)"/>
+      <ellipse cx="200" cy="290" rx="22" ry="18"/>
+      <ellipse cx="164" cy="54" rx="20" ry="32" transform="rotate(-12 164 54)"/>
+      <ellipse cx="236" cy="54" rx="20" ry="32" transform="rotate(12 236 54)"/>
+      <ellipse cx="120" cy="106" rx="38" ry="21" transform="rotate(20 120 106)"/>
+      <ellipse cx="280" cy="106" rx="38" ry="21" transform="rotate(-20 280 106)"/>
+      <ellipse cx="200" cy="118" rx="80" ry="66"/>
+      <circle cx="166" cy="112" r="13" fill="#000"/><circle cx="170.6" cy="107.5" r="3.9" fill="#fff" stroke="none"/><circle cx="234" cy="112" r="13" fill="#000"/><circle cx="238.6" cy="107.5" r="3.9" fill="#fff" stroke="none"/>
+      <circle cx="182" cy="148" r="5" fill="#000"/><circle cx="218" cy="148" r="5" fill="#000"/>
+      <path d="M178 162 Q 200 178 222 162" fill="none"/>
+      <ellipse cx="160" cy="366" rx="42" ry="24"/>
+      <ellipse cx="240" cy="366" rx="42" ry="24"/>` },
     { id: "zebra", name: "Зебра", body: `
-      <path d="M318 214 C 340 230 345 270 340 300" fill="none"/>
-      <path d="M340 296 C 328 310 330 336 344 340 C 358 336 360 310 340 296 Z"/>
-      <rect x="150" y="250" width="34" height="100" rx="12"/>
-      <rect x="270" y="250" width="34" height="100" rx="12"/>
-      <rect x="150" y="282" width="34" height="22"/>
-      <rect x="270" y="282" width="34" height="22"/>
-      <rect x="148" y="338" width="38" height="24" rx="8"/>
-      <rect x="268" y="338" width="38" height="24" rx="8"/>
-      <path d="M104 60 A16 16 0 0 1 144 68 A16 16 0 0 1 170 88 A16 16 0 0 1 188 114 A16 16 0 0 1 204 142 A16 16 0 0 1 222 170 L 196 200 L 104 100 Z"/>
-      <path d="M84 110 C 100 70 150 70 168 108 C 186 136 200 160 214 190 L 150 250 C 130 210 106 170 92 130 Z"/>
-      <path d="M120 168 C 136 146 162 134 184 134 C 174 158 146 170 120 168 Z"/>
-      <ellipse cx="228" cy="226" rx="104" ry="60"/>
-      <path d="M194 178 C 216 200 216 250 194 278 C 174 250 174 200 194 178 Z"/>
-      <path d="M244 170 C 266 196 266 254 244 284 C 222 254 222 196 244 170 Z"/>
-      <path d="M292 182 C 310 202 310 250 294 272 C 274 250 274 202 292 182 Z"/>
-      <ellipse cx="80" cy="46" rx="12" ry="26" transform="rotate(-10 80 46)"/>
-      <ellipse cx="116" cy="46" rx="12" ry="26" transform="rotate(14 116 46)"/>
-      <ellipse cx="96" cy="96" rx="46" ry="52"/>
-      <path d="M70 52 C 84 44 108 44 122 54 C 114 72 80 72 70 52 Z"/>
-      <ellipse cx="88" cy="148" rx="40" ry="28"/>
-      ${eye(80, 94, 9)}${eye(114, 94, 9)}
-      <circle cx="74" cy="144" r="5" fill="#000"/>
-      <circle cx="102" cy="144" r="5" fill="#000"/>
-      <path d="M72 160 Q 88 172 104 160" fill="none"/>` },
+      <ellipse cx="200" cy="304" rx="108" ry="72"/>
+      <path d="M96.2 284.2 A 108 72 0 0 1 108.4 265.8 C 125.8 291.2 140 312 140 312 C 140 312 120.3 299.5 96.2 284.2 Z" fill="#000"/>
+      <path d="M125 252.2 A 108 72 0 0 1 146 241.6 C 157 268.2 166 290 166 290 C 166 290 147.6 273 125 252.2 Z" fill="#000"/>
+      <path d="M254 241.6 A 108 72 0 0 1 275 252.2 C 252.5 273 234 290 234 290 C 234 290 243 268.2 254 241.6 Z" fill="#000"/>
+      <path d="M291.6 265.8 A 108 72 0 0 1 303.8 284.2 C 279.7 299.5 260 312 260 312 C 260 312 274.2 291.2 291.6 265.8 Z" fill="#000"/>
+      <path d="M98.5 328.6 A 108 72 0 0 1 92.6 311.5 C 113.2 325 130 336 130 336 C 130 336 115.8 332.7 98.5 328.6 Z" fill="#000"/>
+      <path d="M307.4 311.5 A 108 72 0 0 1 301.5 328.6 C 284.2 332.7 270 336 270 336 C 270 336 286.8 325 307.4 311.5 Z" fill="#000"/>
+      <ellipse cx="136" cy="62" rx="24" ry="40" transform="rotate(-30 136 62)"/>
+      <ellipse cx="264" cy="62" rx="24" ry="40" transform="rotate(30 264 62)"/>
+      <ellipse cx="200" cy="36" rx="30" ry="32"/>
+      <ellipse cx="200" cy="132" rx="76" ry="86"/>
+      <path d="M184.2 47.9 A 76 86 0 0 1 215.8 47.9 C 207.1 73.3 200 94 200 94 C 200 94 192.9 73.3 184.2 47.9 Z" fill="#000"/>
+      <path d="M143.5 74.5 A 76 86 0 0 1 159.7 59.1 C 161 81.6 162 100 162 100 C 162 100 153.7 88.5 143.5 74.5 Z" fill="#000"/>
+      <path d="M240.3 59.1 A 76 86 0 0 1 256.5 74.5 C 246.3 88.5 238 100 238 100 C 238 100 239 81.6 240.3 59.1 Z" fill="#000"/>
+      <path d="M124 135 A 76 86 0 0 1 126.9 108.3 C 137.4 119.1 146 128 146 128 C 146 128 136.1 131.2 124 135 Z" fill="#000"/>
+      <path d="M273.1 108.3 A 76 86 0 0 1 276 135 C 263.9 131.2 254 128 254 128 C 254 128 262.6 119.1 273.1 108.3 Z" fill="#000"/>
+      <ellipse cx="200" cy="196" rx="62" ry="40"/>
+      <circle cx="170" cy="136" r="13" fill="#000"/><circle cx="174.6" cy="131.5" r="3.9" fill="#fff" stroke="none"/><circle cx="230" cy="136" r="13" fill="#000"/><circle cx="234.6" cy="131.5" r="3.9" fill="#fff" stroke="none"/>
+      <ellipse cx="181" cy="190" rx="7" ry="9" fill="#000"/><ellipse cx="219" cy="190" rx="7" ry="9" fill="#000"/>
+      <path d="M182 214 Q 200 226 218 214" fill="none"/>
+      <ellipse cx="158" cy="362" rx="42" ry="24"/>
+      <ellipse cx="242" cy="362" rx="42" ry="24"/>` },
   ]);
 })();
